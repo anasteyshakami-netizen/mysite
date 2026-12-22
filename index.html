@@ -3,21 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Сашкові 3 роки</title>
 <meta name="claude:search" content="A tap-and-drag birthday adventure game for a three-year-old on a phone: a map of themed houses leads to eleven mini games, like finding puppies, putting out fires, flying for stars, digging sand, a lane race, stopping a train with webs, building a train, smashing crates and a big cake with candles, ending in a party with the birthday boy's photo, confetti and a song.">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-html,body{margin:0;height:100%;overflow:hidden;background:#1a1440;font-family:Fredoka,system-ui,sans-serif;color:#fff}
-#S{position:fixed;inset:0;margin:auto;max-width:560px;overflow:hidden;touch-action:none;background:#4aa8ff}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;overscroll-behavior:none;font-family:Fredoka,system-ui,sans-serif;color:#fff}
+#S{position:fixed;inset:0;margin:auto;max-width:560px;overflow:hidden;touch-action:none;background:#000}
 .sc{position:absolute;inset:0;overflow:hidden;animation:fin .45s ease both}
 @keyframes fin{from{opacity:0;transform:scale(1.04)}}
 img{display:block;pointer-events:none;-webkit-user-drag:none}
 .o{position:absolute}
-.cap{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 18px);text-align:center;font-weight:700;font-size:clamp(26px,7.5vw,40px);line-height:1.05;text-shadow:0 4px 0 rgba(0,0,0,.25);padding:0 70px;pointer-events:none;z-index:20}
-.home,.rbtn{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 12px);width:56px;height:56px;border-radius:50%;border:4px solid #3d1670;background:radial-gradient(circle at 35% 30%,#d58cff,#9b3fe0 55%,#6a1fb0);color:#ffd23f;font:700 28px Fredoka;line-height:1;box-shadow:0 5px 0 #3d1670,0 0 14px rgba(157,255,74,.6),inset 0 3px 0 rgba(255,255,255,.4);z-index:60;cursor:pointer;display:grid;place-items:center;padding:0;text-shadow:0 2px 0 #7a3a00}
+.cap{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 20px);text-align:center;font-weight:700;font-size:clamp(26px,7.5vw,40px);line-height:1.05;text-shadow:0 4px 0 rgba(0,0,0,.25);padding:0 70px;pointer-events:none;z-index:20}
+.home,.rbtn{position:absolute;left:12px;top:calc(env(safe-area-inset-top) + 12px);width:52px;height:52px;margin:0;box-sizing:border-box;line-height:1;font-size:24px!important;border-radius:50%;border:4px solid #3d1670;background:radial-gradient(circle at 35% 30%,#d58cff,#9b3fe0 55%,#6a1fb0);color:#ffd23f;font:700 28px Fredoka;line-height:1;box-shadow:0 5px 0 #3d1670,0 0 14px rgba(157,255,74,.6),inset 0 3px 0 rgba(255,255,255,.4);z-index:60;cursor:pointer;display:grid;place-items:center;padding:0;text-shadow:0 2px 0 #7a3a00}
 .home:active,.rbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #3d1670}
 .play{position:absolute;left:50%;translate:-50% 0;border:5px solid #3d1670;border-radius:40px;height:96px;padding:0 48px;font:700 40px Fredoka;color:#ffd23f;cursor:pointer;z-index:60;
  background:linear-gradient(#a8ff5a,#5ccf1f 55%,#3e9e12);box-shadow:0 8px 0 #3d1670,0 0 30px rgba(157,255,74,.8),inset 0 4px 0 rgba(255,255,255,.55),inset 0 -6px 0 rgba(0,0,0,.18);
@@ -58,6 +60,13 @@ img{display:block;pointer-events:none;-webkit-user-drag:none}
 </head>
 <body>
 <div id="S"></div>
+<script>
+{let last=0;
+document.addEventListener('touchend',e=>{const n=Date.now();if(n-last<350&&!e.target.closest('video'))e.preventDefault();last=n},{passive:false});
+document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
+['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});}
+</script>
 <canvas id="fx"></canvas>
 <script>
 {
@@ -440,7 +449,7 @@ function playTablet(vid,bgImg,next){clearAll();scene(`#3d1670 url(${bgImg}) cent
  const pb=el(`<button class="rbtn" aria-label="Пауза" style="left:auto;right:12px">❚❚</button>`);
  pb.onclick=e=>{e.stopPropagation();snd.click();if(v.paused){v.play().catch(()=>{});pb.textContent='❚❚'}else{v.pause();pb.textContent='▶'}};
  v.addEventListener('play',()=>pb.textContent='❚❚');v.addEventListener('pause',()=>{if(!v.ended)pb.textContent='▶'});v.onclick=()=>pb.click();
- const sk=el(`<button class="rbtn" aria-label="Пропустити" style="left:auto;right:80px">⟶</button>`);sk.onclick=e=>{e.stopPropagation();snd.click();try{v.pause()}catch(_){}shown=true;fin()};
+ const sk=el(`<button class="rbtn" aria-label="Пропустити" style="left:auto;right:74px">⟶</button>`);sk.onclick=e=>{e.stopPropagation();snd.click();try{v.pause()}catch(_){}shown=true;fin()};
  const show=()=>{if(shown)return;shown=true;const b=el(`<button class="play pulse" style="bottom:6%;z-index:70">Далі</button>`);const h=el(HAND);h.style.left='60%';h.style.bottom='1%';h.style.top='auto';h.style.zIndex=71;b.onclick=()=>{A();snd.yay();fin()}};
  v.addEventListener('ended',show);v.addEventListener('error',show);
  const p=v.play();if(p&&p.catch)p.catch(()=>{const t=el(`<button class="play pulse" style="top:50%;translate:-50% -50%">Дивитись</button>`);t.onclick=()=>{t.remove();v.play().catch(show)}})}
@@ -465,11 +474,11 @@ function playIntro(){clearAll();const o=el(`<div class="o" style="inset:0;backgr
  const v=$('#iv');let shown=false;if(mus.g)mus.g.gain.value=0;v.addEventListener('ended',()=>{if(mus.g)mus.g.gain.value=mus.on?.05:0});try{localStorage.setItem('sashko3_seen','1')}catch(_){}
  const bk=el(`<button class="home" aria-label="Назад">⟲</button>`);bk.onclick=e=>{e.stopPropagation();snd.click();try{v.pause()}catch(_){}go('start')};
  const pb=el(`<button class="rbtn" aria-label="Пауза" style="left:auto;right:12px">❚❚</button>`);
- const sk=el(`<button class="rbtn" aria-label="Пропустити" style="left:auto;right:80px">⏭</button>`);sk.onclick=e=>{e.stopPropagation();snd.click();try{v.pause()}catch(_){}go('map')};
+ const sk=el(`<button class="rbtn" aria-label="Пропустити" style="left:auto;right:74px">⏭</button>`);sk.onclick=e=>{e.stopPropagation();snd.click();try{v.pause()}catch(_){}go('map')};
  pb.onclick=e=>{e.stopPropagation();snd.click();if(v.paused){v.play().catch(()=>{});pb.textContent='❚❚'}else{v.pause();pb.textContent='▶'}};
  v.addEventListener('play',()=>pb.textContent='❚❚');v.addEventListener('pause',()=>{if(!v.ended)pb.textContent='▶'});
  v.onclick=()=>pb.click();
- const sk2=el(`<button class="rbtn" aria-label="До карти" style="left:auto;right:80px">⟶</button>`);sk2.onclick=e=>{e.stopPropagation();snd.click();try{v.pause()}catch(_){}go('map')};
+ const sk2=el(`<button class="rbtn" aria-label="До карти" style="left:auto;right:74px">⟶</button>`);sk2.onclick=e=>{e.stopPropagation();snd.click();try{v.pause()}catch(_){}go('map')};
  const next=()=>{if(shown)return;shown=true;
   const b=el(`<button class="play pulse" style="bottom:10%">Грати</button>`);
   const h=el(HAND);h.style.left='60%';h.style.bottom='4%';h.style.top='auto';h.style.zIndex=61;
@@ -499,7 +508,7 @@ function map(){if(mus.g)mus.g.gain.value=mus.on?.05:0;scene('#4f9a3a');
  function walkTo(i,cb){const nx=pts[i][0]+side(i);K.querySelector('img').style.transform=nx<parseFloat(K.style.left)?'scaleX(-1)':'';K.style.left=nx+'%';K.style.top=pts[i][1]+'%';snd.whoosh();later(cb,950)}
  if(progress===0)later(()=>{vo('i_house');const[x,y]=pts[0];const h=el(HAND,inner);h.style.left=x+'%';h.style.top=y+'%'},700);
  const bb=el(`<button class="home" aria-label="Назад">⟵</button>`);bb.onclick=()=>{snd.click();go('start')};
- const mb=el(`<button class="rbtn" aria-label="Музика" style="left:auto;right:80px">${mus.on?'♫':'✕'}</button>`);mb.onclick=()=>{A();setMusic(!mus.on);mb.textContent=mus.on?'♫':'✕'};
+ const mb=el(`<button class="rbtn" aria-label="Музика" style="left:auto;right:74px">${mus.on?'♫':'✕'}</button>`);mb.onclick=()=>{A();setMusic(!mus.on);mb.textContent=mus.on?'♫':'✕'};
  const b=el(`<button class="rbtn" aria-label="Почати спочатку" style="left:auto;right:12px">↺</button>`);b.onclick=()=>{progress=0;saveP();seenEp={};try{localStorage.removeItem('sashko3_ep')}catch(e){}go('start')}}
 
 function quiz(){scene('#3d1670 url(a/bg_final.jpg) center/cover','Скільки вогників<br>загасив Маршал?');homeBtn();
