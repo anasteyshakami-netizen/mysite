@@ -56,6 +56,11 @@ img{display:block;pointer-events:none;-webkit-user-drag:none}
 #fx{position:fixed;inset:0;margin:auto;max-width:560px;width:100%;height:100%;pointer-events:none;z-index:50}
 .btn{border:0;border-radius:40px;font:700 26px Fredoka;color:#fff;padding:0 30px;height:70px;box-shadow:0 7px 0 rgba(0,0,0,.25);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.bob,.breath,.pulse{animation:none}}
+
+.home,.rbtn{width:58px!important;height:58px!important;border:none!important;background:radial-gradient(circle at 50% 30%,#c77dff,#8a2be2 60%,#5b13a8)!important;box-shadow:0 6px 0 #3a0a75,0 9px 14px rgba(0,0,0,.35),inset 0 -5px 0 rgba(0,0,0,.18)!important;text-shadow:none!important;color:#fff!important;overflow:hidden}
+.home::before,.rbtn::before{content:"";position:absolute;left:14%;top:7%;width:72%;height:38%;border-radius:50%;background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none}
+.home svg,.rbtn svg{width:58%;height:58%;position:relative;filter:drop-shadow(0 2px 0 rgba(60,0,110,.6))}
+.home:active,.rbtn:active{transform:translateY(5px) scale(.96);box-shadow:0 1px 0 #3a0a75!important}
 </style>
 </head>
 <body>
@@ -547,5 +552,20 @@ const boot=d=>{if(d&&d.progress!=null)progress=d.progress;let seen=false;try{see
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>
-</body>
+<script>
+{const P='fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-linecap="round"';
+const ic={
+'⟵':`<svg viewBox="0 0 24 24"><path d="M10 4 3 12l7 8v-5h10V9H10z" ${P} stroke-width="2"/></svg>`,
+'⟶':`<svg viewBox="0 0 24 24"><path d="M14 4l7 8-7 8v-5H4V9h10z" ${P} stroke-width="2"/></svg>`,
+'⏭':`<svg viewBox="0 0 24 24"><path d="M3 5l9 7-9 7zM12 5l9 7-9 7z" ${P} stroke-width="2"/></svg>`,
+'❚❚':`<svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="2" ${P}/><rect x="14" y="4" width="5" height="16" rx="2" ${P}/></svg>`,
+'▶':`<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" ${P} stroke-width="2"/></svg>`,
+'⟲':`<svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.2-5.1" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><path d="M3 3v6h6z" ${P} stroke-width="2"/></svg>`,
+'♫':`<svg viewBox="0 0 24 24"><path d="M9 17V5l11-2v12" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="6.5" cy="17.5" r="3.5" fill="#fff"/><circle cx="17.5" cy="15.5" r="3.5" fill="#fff"/></svg>`,
+'♪':`<svg viewBox="0 0 24 24"><path d="M12 18V4l7 3" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><circle cx="8.5" cy="18" r="4" fill="#fff"/></svg>`,
+'✕':`<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`};
+ic['↺']=ic['⟲'];ic['⏸']=ic['❚❚'];
+const fix=()=>document.querySelectorAll('.home,.rbtn').forEach(b=>{const t=b.textContent.trim();if(ic[t]&&b.dataset.ic!==t){b.dataset.ic=t;b.innerHTML=ic[t]}});
+new MutationObserver(fix).observe(document.getElementById('S'),{childList:true,subtree:true,characterData:true});fix();}
+</script></body>
 </html>
