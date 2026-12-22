@@ -378,7 +378,7 @@ function L_rock(){scene('#4a8a2a url(a/bg_rock.jpg) center/cover','Тримай 
 function L_cake(){scene('#8a3a2a url(a/bg_cake.jpg) center/cover','Задуй свічки!');homeBtn();later(()=>vo('i_cake'),500);
  const C=el(`<div class="o" style="left:50%;bottom:34%;width:80%;aspect-ratio:1311/1200;transform:translateX(-50%)"><img src="${I('cake_big')}" style="width:100%;height:100%;object-fit:contain" class="shad"></div>`);
  el(pic('sashko_cake','left:2%;bottom:4%;width:34%;aspect-ratio:401/813;z-index:6;transform-origin:50% 100%','shad kb'));
- let left=5,blown=0;[[25,43],[37.5,41],[50,40],[62.5,41],[75,43]].forEach(([x,y],i)=>{const c=el(`<div class="o" style="left:${x}%;top:${y}%;width:11%;aspect-ratio:1/2.6;transform:translate(-50%,-100%);cursor:pointer;z-index:5;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))"><img src="${I(['cnd_red','cnd_blue','cnd_yellow','cnd_green','cnd_purple'][i])}" style="width:100%;height:100%;object-fit:contain"><div class="fl" style="position:absolute;left:-40%;right:-40%;top:-14%;height:44%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,220,120,.75),rgba(255,180,40,.35) 50%,rgba(255,160,0,0));transform-origin:50% 100%;animation:flk 1.4s ease-in-out infinite;pointer-events:none"></div><div class="cov" style="position:absolute;left:-10%;right:-10%;top:-6%;height:34%;opacity:0;transition:opacity .3s"></div></div>`,C);
+ let left=3,blown=0;const nh=()=>{const c=[...C.querySelectorAll('.o')].find(o=>!o.dataset.x);if(c){const[a,b]=ctr(c),R=cur.getBoundingClientRect();hint((a-R.left)+'px',(b-R.top)+'px')}};later(nh,1800);[[32,42],[50,40],[68,42]].forEach(([x,y],i)=>{const c=el(`<div class="o" style="left:${x}%;top:${y}%;width:13%;aspect-ratio:1/2.6;transform:translate(-50%,-100%);cursor:pointer;z-index:5;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))"><img src="${I(['cnd_red','cnd_blue','cnd_green'][i])}" style="width:100%;height:100%;object-fit:contain"><div class="fl" style="position:absolute;left:-40%;right:-40%;top:-14%;height:44%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,220,120,.75),rgba(255,180,40,.35) 50%,rgba(255,160,0,0));transform-origin:50% 100%;animation:flk 1.4s ease-in-out infinite;pointer-events:none"></div><div class="cov" style="position:absolute;left:-10%;right:-10%;top:-6%;height:34%;opacity:0;transition:opacity .3s"></div></div>`,C);
   c.onpointerdown=()=>{A();if(c.dataset.x)return;c.dataset.x=1;noHint();const f=c.querySelector('.fl');
    const KB=$('.kb');if(KB){KB.animate([{transform:'scale(1)'},{transform:'scale(1.06,.96) translateX(4%)'},{transform:'scale(1)'}],{duration:600})}
    const r=cur.getBoundingClientRect(),cr_=c.getBoundingClientRect(),tx=cr_.left+cr_.width/2-r.left,ty=cr_.top+cr_.height*.12-r.top;
@@ -389,7 +389,7 @@ function L_cake(){scene('#8a3a2a url(a/bg_cake.jpg) center/cover','Задуй с
     im.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(26% 0 0 0)'}],{duration:300,fill:'forwards'});snd.puff();
     for(let k=0;k<3;k++){const sm=document.createElement('img');sm.src=I('steam');sm.style.cssText=`position:absolute;left:${tx}px;top:${ty}px;width:${50+k*10}px;translate:-50% -50%;opacity:.85;z-index:8;pointer-events:none`;cur.appendChild(sm);sm.animate([{transform:'translate(0,0) scale(.4) rotate(0)',opacity:.9},{transform:`translate(${(k-1)*14}px,-60px) scale(.9) rotate(${(k-1)*10}deg)`,opacity:.7,offset:.5},{transform:`translate(${(k-1)*26}px,-130px) scale(1.4) rotate(${(k-1)*20}deg)`,opacity:0}],{duration:1600+k*250,delay:k*140,easing:'ease-out'}).onfinish=()=>sm.remove()}
     const[a,b]=ctr(c);burst(a,b-30,24,6,['#ffd23f','#fff','#ffb020']);blown++;vo('n'+blown);numPop(blown,a,b-80);
-   },280);if(--left===0){snd.ding();el(pic('y54','left:50%;top:8%;width:90%;aspect-ratio:1;transform:translateX(-50%) scale(.2);transition:transform .6s;z-index:3','')).getBoundingClientRect();const fw=$$('.o',cur).pop();requestAnimationFrame(()=>fw.style.transform='translateX(-50%) scale(1)');later(()=>vo('i_bday'),900);later(()=>win(LV.findIndex(l=>l.run===L_cake),'','p_hurray'),3700)}}});
+   if(left>0)setTimeout(nh,700);},280);if(--left===0){snd.ding();el(pic('y54','left:50%;top:8%;width:90%;aspect-ratio:1;transform:translateX(-50%) scale(.2);transition:transform .6s;z-index:3','')).getBoundingClientRect();const fw=$$('.o',cur).pop();requestAnimationFrame(()=>fw.style.transform='translateX(-50%) scale(1)');later(()=>vo('i_bday'),900);later(()=>win(LV.findIndex(l=>l.run===L_cake),'','p_hurray'),3700)}}});
  el(`<style>@keyframes fl{to{transform:scale(1.08,.92) skewX(4deg)}}</style>`);
  hint('48%','14%')}
 
@@ -406,7 +406,7 @@ const QZ={
  L_build:{q:'Якого кольору<br>паровоз?',k:'col',a:'c_red',o:['c_red','c_green','c_yellow'],img:null},
  L_smash:{q:'Скільки ящиків<br>розбив Халк?',k:'num',a:6,o:[4,6,7],img:'hulk_jump'},
  L_rock:{q:'Хто підняв<br>камінь?',k:'pic',a:'hulk_stand',o:['hulk_stand','spidey_wave','paw_skye'],img:null},
- L_cake:{q:'Скільки свічок<br>було на торті?',k:'num',a:5,o:[4,5,6],img:'cake_big'},
+ L_cake:{q:'Скільки свічок<br>було на торті?',k:'num',a:3,o:[2,3,4],img:'cake_big'},
 };
 const CHEX={c_red:'#ff3b5c',c_blue:'#4d7cff',c_yellow:'#ffd23f',c_green:'#5ccf1f',c_purple:'#b15cff',c_pink:'#ff7ac8'};
 function askQ(idx,next){const fn=LV[idx].run.name,Q=QZ[fn];if(!Q){next();return}
